@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "providers": {
+    "ollama": {"base_url": "http://localhost:11434", "auth_token": "ollama"},
+    "openrouter": {"base_url": "https://openrouter.ai/api", "key_env": "OPENROUTER_API_KEY"},
+    "claude": {"key_env": "CLAUDE_CODE_OAUTH_TOKEN"}
+  },
+  "router": {
+    "provider": "ollama",
+    "model": "deepseek-v4.1-flash:1017-cloud",
+    "skills": {
+      "plain": "Text, docs, data or a one-line mechanical edit; no new logic",
+      "code": "Implement or change code with tests; the cause or design is already known",
+      "debug": "Diagnose a failure whose root cause is not yet known; needs investigation"
+    },
+    "default": "code"
+  },
+  "skills": {
+    "plain": {"tiers": [
+      {"provider": "ollama", "model": "deepseek-v4.1-flash:1017-cloud", "attempts": 2},
+      {"provider": "claude", "model": "", "attempts": 1}
+    ]},
+    "code": {"tiers": [
+      {"provider": "ollama", "model": "deepseek-v4.1-flash:1017-cloud", "attempts": 2},
+      {"provider": "claude", "model": "", "attempts": 1}
+    ]},
+    "debug": {"tiers": [
+      {"provider": "ollama", "model": "deepseek-v4.1-flash:1017-cloud", "attempts": 2},
+      {"provider": "openrouter", "model": "deepseek/deepseek-v4-pro-0813", "attempts": 1, "enabled": false},
+      {"provider": "claude", "model": "", "attempts": 1}
+    ]}
+  },
+  "openrouter": {"daily_usd": 2.0, "per_run_max_tokens": 400000, "prices_per_mtok": {}},
+  "evals": [
+    {"date": "2026-11-06", "what": "EVAL 1: routing, which model classifies issues best",
+     "result": "clef scored 11/13 and flash scored 11/13, so the generalist flash wins and does the routing."},
+    {"date": "2026-11-06", "what": "EVAL 2: code (#19) and debug (#9) against kimi-k2.7-code, deepseek-v4-pro and kimi-k3.1-pro",
+     "result": "flash ties or beats all three on both tasks; n=1 per cell and #9 is a weak debug test, so no specialist is enabled."}
+  ]
+}

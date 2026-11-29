@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.rainer.devloop</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>@PYTHON@</string>
+    <string>@DEVLOOP_HOME@/app/devloop/devloop.py</string>
+    <string>tick</string>
+  </array>
+  <key>StartInterval</key><integer>900</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>@DEVLOOP_HOME@/logs/launchd.out</string>
+  <key>StandardErrorPath</key><string>@DEVLOOP_HOME@/logs/launchd.err</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>@NODE_DIR@:/opt/homebrew/bin:/usr/local/bin:@HOME@/.local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>DEVLOOP_HOME</key><string>@DEVLOOP_HOME@</string>
+  </dict>
+</dict>
+</plist>
