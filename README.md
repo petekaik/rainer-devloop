@@ -31,10 +31,14 @@ a person clears the stop.
 
 ## What happened when it ran
 
-Figures from the private repository and the loop's run log. The log covers 19 runs between
+**Not published:** everything in this section comes from the private repository, its pull
+requests and the loop's local run log, so you cannot check it here. The code that enforces
+the gates and the stop rule is in this repository.
+
+The log covers 19 runs between
 2026-11-07 and 2026-11-09 (UTC). Pull request numbers refer to the private repository.
 
-| Outcome of a run | Runs |
+| Outcome of a run | Runs (not published) |
 |---|---|
 | Fix merged, deployed and verified | 9 |
 | Merged, deployed, failed verification, rolled back | 1 |
@@ -59,6 +63,8 @@ The loop's tests: 85, in `devloop/test_devloop.py`. The private system has 28 sc
 jobs ([list](docs/jobs.md)) and 19 modules, 7 core and 12 optional ([contract](docs/modules.md)).
 
 ## Who did what
+
+The pull request numbers in this section are private and not published.
 
 - **The owner** set the goal and the boundaries: where the loop runs, what the agent may
   not touch, model order (cheap first, Claude as escalation), and the issues that need a
